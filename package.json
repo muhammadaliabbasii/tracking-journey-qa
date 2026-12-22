@@ -1,0 +1,12 @@
+{
+  "name": "tracking-journey-qa",
+  "version": "1.0.0",
+  "description": "Free consent mode checker, GTM checker and tracking QA tool. Checks public tracking signals and generates a full journey checklist.",
+  "main": "src/checker.js",
+  "bin": { "tracking-journey-qa": "src/checker.js" },
+  "scripts": { "test": "node tests/run-tests.js" },
+  "license": "MIT",
+  "author": "Muhammad Ali Abbasi (https://muhammadaliabbasi.com)",
+  "engines": { "node": ">=18" },
+  "dependencies": {}
+}

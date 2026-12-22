@@ -1,0 +1,8 @@
+{
+  "expectedIds": {
+    "gtm": "GTM-XXXXXXX",
+    "ga4": "G-XXXXXXXXXX",
+    "metaPixel": "123456789012345"
+  },
+  "expectedEvents": ["generate_lead", "whatsapp_click", "phone_click"]
+}

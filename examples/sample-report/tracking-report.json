@@ -1,0 +1,194 @@
+{
+  "url": "https://example.com/?gclid=MAA_TEST_CLICK_ID&utm_source=tracking_qa_test",
+  "finalUrl": "https://example.com/?gclid=MAA_TEST_CLICK_ID&utm_source=tracking_qa_test",
+  "tags": {
+    "gtm": {
+      "all": [],
+      "unique": []
+    },
+    "ga4": {
+      "all": [],
+      "unique": []
+    },
+    "ua": {
+      "all": [],
+      "unique": []
+    },
+    "metaPixel": {
+      "all": [],
+      "unique": []
+    },
+    "tiktok": {
+      "all": [],
+      "unique": []
+    },
+    "linkedin": {
+      "all": [],
+      "unique": []
+    }
+  },
+  "consent": {
+    "hasDefault": false,
+    "hasUpdate": false,
+    "defaults": {},
+    "v2Fields": false,
+    "cmpHints": []
+  },
+  "checks": [
+    {
+      "id": "gtm-present",
+      "category": "Tags",
+      "label": "Google Tag Manager container installed",
+      "status": "fail",
+      "evidence": "No GTM- ID found in page HTML",
+      "fix": "Install GTM once in <head> with the noscript iframe after <body>, or confirm tags are server-side only."
+    },
+    {
+      "id": "ga4-present",
+      "category": "Tags",
+      "label": "GA4 measurement ID found",
+      "status": "partial",
+      "evidence": "No G- ID in HTML (GA4 may load via GTM, which is fine)",
+      "fix": "Verify in GA4 DebugView / Tag Assistant that the GA4 tag fires from GTM."
+    },
+    {
+      "id": "meta-pixel",
+      "category": "Tags",
+      "label": "Meta Pixel installed",
+      "status": "not-tested",
+      "evidence": "No fbq init in HTML (may load via GTM or CAPI only)",
+      "fix": "Verify in Meta Events Manager test events."
+    },
+    {
+      "id": "consent-default",
+      "category": "Consent",
+      "label": "Consent Mode default set in page code",
+      "status": "fail",
+      "evidence": "No gtag consent default and no known CMP found in HTML",
+      "fix": "Set consent defaults before GTM loads, and update them when the visitor chooses. Without this, signals silently drop."
+    },
+    {
+      "id": "consent-update",
+      "category": "Consent",
+      "label": "Consent update on visitor choice",
+      "status": "not-tested",
+      "evidence": "No update call in static HTML (CMP usually sends it at runtime — test by accepting/rejecting the banner)",
+      "fix": "Use the journey checklist: accept and reject, watch Tag Assistant consent state change."
+    },
+    {
+      "id": "datalayer",
+      "category": "Data layer",
+      "label": "dataLayer initialized",
+      "status": "partial",
+      "evidence": "No dataLayer init or push in static HTML (GTM creates it; events may be runtime-only)",
+      "fix": "Initialize dataLayer before the GTM snippet so early events are not lost."
+    },
+    {
+      "id": "form",
+      "category": "Conversion paths",
+      "label": "Form present on page",
+      "status": "partial",
+      "evidence": "No <form> in HTML (may be embedded by script/iframe)",
+      "fix": "A landing page should have a trackable form plus WhatsApp. Embedded forms need their own submit event."
+    },
+    {
+      "id": "whatsapp",
+      "category": "Conversion paths",
+      "label": "WhatsApp click path present",
+      "status": "partial",
+      "evidence": "No wa.me / api.whatsapp.com link found",
+      "fix": "Add a WhatsApp link with UTM/click-ID capture so chats can be tied to campaigns."
+    },
+    {
+      "id": "tel",
+      "category": "Conversion paths",
+      "label": "Click-to-call path present",
+      "status": "not-tested",
+      "evidence": "No tel: link (fine if calls are not a goal)",
+      "fix": ""
+    },
+    {
+      "id": "click-id-redirect",
+      "category": "Attribution",
+      "label": "Click IDs / UTMs survive redirects",
+      "status": "pass",
+      "evidence": "Preserved: gclid, utm_source",
+      "fix": "Redirects that strip query strings kill attribution. Preserve the full query string through every hop."
+    },
+    {
+      "id": "mixed-content",
+      "category": "Page health",
+      "label": "No mixed http resources on https page",
+      "status": "pass",
+      "evidence": "No http:// src/href found",
+      "fix": "Mixed content can block scripts, including tracking. Load everything over https."
+    },
+    {
+      "id": "server-side-hint",
+      "category": "Server-side",
+      "label": "First-party / server-side measurement hints",
+      "status": "not-tested",
+      "evidence": "No first-party measurement subdomain seen in HTML. Server-side may still exist behind GTM.",
+      "fix": "Prove delivery in GA4 DebugView, Google Ads conversion diagnostics and Meta Events Manager (dedupe event_id)."
+    }
+  ],
+  "score": {
+    "overall": 50,
+    "categories": {
+      "Tags": {
+        "score": 25,
+        "counts": {
+          "fail": 1,
+          "partial": 1,
+          "not-tested": 1
+        }
+      },
+      "Consent": {
+        "score": 0,
+        "counts": {
+          "fail": 1,
+          "not-tested": 1
+        }
+      },
+      "Data layer": {
+        "score": 50,
+        "counts": {
+          "partial": 1
+        }
+      },
+      "Conversion paths": {
+        "score": 50,
+        "counts": {
+          "partial": 2,
+          "not-tested": 1
+        }
+      },
+      "Attribution": {
+        "score": 100,
+        "counts": {
+          "pass": 1
+        }
+      },
+      "Page health": {
+        "score": 100,
+        "counts": {
+          "pass": 1
+        }
+      },
+      "Server-side": {
+        "score": null,
+        "counts": {
+          "not-tested": 1
+        }
+      }
+    }
+  },
+  "credit": "Tracking Journey QA by Muhammad Ali Abbasi (MA Creative Agency) — https://muhammadaliabbasi.com | Signature: MAA-TJQA-2026-9R4M7 | License: MIT (free to use, including commercial use — please keep the credit)",
+  "httpStatus": 200,
+  "redirectChain": [
+    {
+      "url": "https://example.com/?gclid=MAA_TEST_CLICK_ID&utm_source=tracking_qa_test",
+      "status": 200
+    }
+  ]
+}
